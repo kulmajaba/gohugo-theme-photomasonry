@@ -4,7 +4,10 @@
   {{- if $context.GetPage $baseFileName -}}
     {{- continue -}}
   {{- else -}}
-    {{- warnf "Image exists but no content provided: %s (in %s)" .Name $context.RelPermalink -}}
+    {{/* Do not error if the file exists on the filesystem, in that case it's likely a draft */}}
+    {{- if not (fileExists (printf "%s.md" (urls.JoinPath $.Path $baseFileName))) -}}
+      {{- warnf "Image exists but no content provided: %s (in %s)" .Name $context.RelPermalink -}}
+    {{- end -}}
   {{- end -}}
 {{- end -}}
 
